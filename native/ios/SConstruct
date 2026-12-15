@@ -1,0 +1,39 @@
+#!/usr/bin/env python
+# Haptics Pro for Godot: iOS GDExtension build (driven by build.sh, which passes godot_cpp=<godot-cpp checkout>).
+#   platform=ios   -> static library of our objects (build.sh merges it with libgodot-cpp into one .xcframework slice)
+#   platform=macos -> universal stub .dylib so the editor / headless runs load the extension without errors
+import os
+
+godot_cpp = ARGUMENTS.get("godot_cpp", os.environ.get("GODOT_CPP", ""))
+if not godot_cpp:
+    raise SystemExit("pass godot_cpp=<path to godot-cpp>")
+
+env = SConscript(os.path.join(godot_cpp, "SConstruct"))
+env.Append(CPPPATH=["src/"])
+
+platform = env["platform"]
+if platform not in ("ios", "macos"):
+    raise SystemExit("Haptics Pro iOS builds for platform=ios (real) and platform=macos (editor stub) only")
+
+obj = env.Object if platform == "ios" else env.SharedObject
+# Objective-C with ARC; -fmodules makes the objects auto-link UIKit + CoreHaptics (no Xcode project edits needed).
+objc_flags = env["CCFLAGS"] + ["-fobjc-arc", "-fmodules", "-Wall", "-Wno-unknown-pragmas"]
+
+sources = [
+    obj("src/register_types.cpp"),
+    obj("src/haptics_pro_ios.cpp"),
+    obj("src/hp_bridge.m", CCFLAGS=objc_flags),
+]
+if platform == "ios":
+    sources.append(obj("src/hp_patterns.m", CCFLAGS=objc_flags))
+
+out = ARGUMENTS.get("out", "out")
+if platform == "ios":
+    # env["suffix"] = .ios.<target>.<arch>[.simulator], so device and simulator objects never clobber each other.
+    library = env.StaticLibrary("{}/libhaptics_pro_objs{}.a".format(out, env["suffix"]), source=sources)
+else:
+    env.Append(LINKFLAGS=["-framework", "Foundation", "-Wl,-dead_strip"])
+    library = env.SharedLibrary("{}/libhaptics_pro.macos{}.dylib".format(out, ".{}".format(env["target"])), source=sources)
+
+env.NoCache(library)
+Default(library)

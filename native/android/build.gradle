@@ -1,0 +1,5 @@
+// Haptics Pro for Godot - Android plugin v2 (AAR). Build with ./build.sh (pinned wrapper, SSD caches).
+plugins {
+    id 'com.android.library' version '8.7.2' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.24' apply false
+}

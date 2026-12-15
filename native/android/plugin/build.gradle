@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// Oldest supported Godot. The AAR only links against the plugin API (compileOnly); the host app supplies
+// godot-lib and kotlin-stdlib at runtime. Kotlin 1.9 keeps the bytecode/metadata loadable by the Godot 4.3
+// build template (Kotlin 1.9.20, minSdk 21) and by newer ones (4.7: Kotlin 2.1, minSdk 24).
+def godotLibVersion = '4.3.0.stable'
+
+android {
+    namespace 'com.hapticspro.godot'
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 21
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    compileOnly "org.godotengine:godot:$godotLibVersion"
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Copy the AARs to where the export plugin expects them (addons/haptics_pro/android/bin/).
+def addonBin = file("../../../addons/haptics_pro/android/bin")
+['Debug', 'Release'].each { variant ->
+    def lower = variant.toLowerCase()
+    tasks.register("copy${variant}AarToAddon", Copy) {
+        dependsOn "assemble${variant}"
+        from(layout.buildDirectory.file("outputs/aar/plugin-${lower}.aar"))
+        into(addonBin)
+        rename { "haptics_pro-${lower}.aar" }
+    }
+}
+tasks.register('copyAarsToAddon') {
+    dependsOn 'copyDebugAarToAddon', 'copyReleaseAarToAddon'
+}
