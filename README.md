@@ -14,14 +14,17 @@ the web (Vibration API) and desktop (optional gamepad rumble).
 
 > **Alpha, work in progress.** The GDScript API, pattern format, presets, converters, web and desktop backends are
 > done and tested on Godot 4.3 and 4.7.2. The Android plugin is built and unit-tested; the iOS native layer is
-> being finished. Not yet on the Asset Library, and not yet tested on real devices. APIs may still change.
+> built and simulator-tested. Not yet on the Asset Library, and not yet tested on real devices. APIs may still change.
 
 | Platform | Backend | Status |
 | --- | --- | --- |
 | Android | `HapticsProAndroid` plugin (VibrationEffect one-shot, waveform, composition primitives, predefined effects, View haptics; fallbacks down to API 21) | Built + 18 JVM tests; device testing next |
-| iOS | `HapticsProIOS` GDExtension (UIKit feedback generators, Core Haptics, AHAP) | In progress |
+| iOS | `HapticsProIOS` GDExtension (UIKit feedback generators, Core Haptics, AHAP) | Built (godot-cpp 4.3, loads on 4.3 and 4.7) + 62 unit checks + simulator harness; device testing next |
 | Web | Vibration API (`navigator.vibrate`) | Done (browsers without it are a no-op) |
 | Desktop | Optional gamepad rumble, otherwise no-op | Done |
+
+**iOS notes:** set the iOS minimum deployment target to 13.0 or higher (Godot 4.3 defaults to 12.0). The iOS library is
+static and carries its own godot-cpp, so it can't be exported next to another static haptics GDExtension in the same app.
 
 ```gdscript
 HapticsPro.impact(HapticsPro.ImpactStyle.HEAVY, 0.8)
