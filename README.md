@@ -1,0 +1,50 @@
+# Haptics Pro for Godot
+
+All-in-one haptics for Godot 4.3+ (developed on 4.7.2): one GDScript API for iOS (UIKit feedback generators,
+Core Haptics, AHAP), Android (VibrationEffect one-shot, waveform, composition primitives, predefined effects),
+the web (Vibration API) and desktop (optional gamepad rumble).
+
+> Status: pre-release, local development. Native iOS / Android plugins are in progress.
+
+```gdscript
+HapticsPro.impact(HapticsPro.ImpactStyle.HEAVY, 0.8)
+HapticsPro.selection()
+HapticsPro.notify(HapticsPro.NotifyType.SUCCESS)
+HapticsPro.transient(1.0, 0.9)          # intensity, sharpness
+HapticsPro.continuous(0.4, 0.7, 0.2)    # seconds, intensity, sharpness
+HapticsPro.play_preset("heartbeat")
+HapticsPro.play_pattern(load("res://haptics/boss_hit.tres"))
+HapticsPro.play_ahap("res://haptics/rain.ahap")
+HapticsPro.set_intensity_scale(settings.haptics_strength)
+```
+
+Full contract: `API.md` (kept with the project plan during development).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `addons/haptics_pro/` | The addon: copy into your project and enable "Haptics Pro" in Project Settings > Plugins. |
+| `addons/haptics_pro/constants.gd` | Every brand-specific name (autoload, native singleton names, format id). |
+| `demo/` | Demo Godot project (uses `../addons` via symlink; `tools/link_addon.sh` recreates it, or copies on systems without symlinks). |
+| `tests/` | Headless tests: `tools/test.sh` (unit tests, compile check, demo layout check). |
+
+## Pattern format
+
+```json
+{ "format": "haptics_pro.pattern", "version": 1, "name": "hit",
+  "events": [ { "time": 0.0, "type": "transient", "intensity": 1.0, "sharpness": 0.4 },
+              { "time": 0.02, "type": "continuous", "duration": 0.3, "intensity": 0.7, "sharpness": 0.1, "release": 0.2 } ],
+  "curves": [ { "parameter": "intensity", "time": 0.02, "points": [ { "time": 0, "value": 1 }, { "time": 0.3, "value": 0 } ] } ] }
+```
+
+## Credits
+
+Prior art studied (MIT): [kyoz/godot-haptics](https://github.com/kyoz/godot-haptics) and
+[toniqat/godot-haptics](https://github.com/toniqat/godot-haptics) (the fork that extended it to the full
+UIFeedbackGenerator surface). No code was copied; their API shape (light/medium/heavy, generator caching, prepare)
+informed ours.
+
+## License
+
+MIT
