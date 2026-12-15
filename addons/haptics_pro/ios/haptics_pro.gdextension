@@ -1,0 +1,16 @@
+; Haptics Pro for Godot: native iOS bridge HapticsProIOS (bridge v1, API.md 4.1 / 4.2). Sources: native/ios/.
+; iOS: static .xcframeworks (device arm64 + simulator), linked into the exported Xcode project; Godot's iOS exporter
+;      registers the entry symbol. UIKit + CoreHaptics are auto-linked by the library.
+; macOS: a no-op stub so the editor and headless runs load cleanly; it registers the class but not the engine
+;        singleton, so HapticsPro uses the desktop / gamepad backend there.
+; Other platforms have no library here and HapticsPro uses its own backends (Android plugin, web, handheld).
+[configuration]
+entry_symbol = "haptics_pro_library_init"
+compatibility_minimum = "4.3"
+reloadable = false
+
+[libraries]
+ios.debug = "res://addons/haptics_pro/ios/bin/libhaptics_pro.ios.template_debug.xcframework"
+ios.release = "res://addons/haptics_pro/ios/bin/libhaptics_pro.ios.template_release.xcframework"
+macos.debug = "res://addons/haptics_pro/ios/bin/libhaptics_pro.macos.dylib"
+macos.release = "res://addons/haptics_pro/ios/bin/libhaptics_pro.macos.dylib"
