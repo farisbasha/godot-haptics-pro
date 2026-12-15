@@ -164,6 +164,13 @@ func _build_header(col: VBoxContainer) -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	col.add_child(v)
+	var mark := TextureRect.new()
+	mark.texture = load("res://ui/mark.svg")
+	mark.custom_minimum_size = Vector2(72, 72)
+	mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	mark.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	v.add_child(mark)
 	var kicker := Label.new()
 	kicker.text = "GODOT 4  ·  iOS  ·  ANDROID  ·  WEB"
 	kicker.add_theme_color_override("font_color", DemoTheme.ACCENT)

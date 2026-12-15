@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.png">
+    <img alt="Haptics Pro for Godot" src=".github/assets/banner-light.png">
+  </picture>
+</p>
+
 # Haptics Pro for Godot
 
 All-in-one haptics for Godot 4.3+ (developed on 4.7.2): one GDScript API for iOS (UIKit feedback generators,
@@ -37,6 +45,12 @@ Full contract: `API.md` (kept with the project plan during development).
               { "time": 0.02, "type": "continuous", "duration": 0.3, "intensity": 0.7, "sharpness": 0.1, "release": 0.2 } ],
   "curves": [ { "parameter": "intensity", "time": 0.02, "points": [ { "time": 0, "value": 1 }, { "time": 0.3, "value": 0 } ] } ] }
 ```
+
+## Brand assets
+
+Logo "Transient" (one sharp hit that decays). `.github/assets/`: banner light/dark, marks, `social-preview.png`
+(upload it under the repository's Settings > Social preview once the repo exists). Addon icon: `addons/haptics_pro/icon.png`
+(128 px, Asset Library); editor icon: `addons/haptics_pro/icon_editor.svg`.
 
 ## Credits
 

@@ -1,6 +1,4 @@
 .godot/
-*.import
-!*.svg.import
 .DS_Store
 /export/
 /build/

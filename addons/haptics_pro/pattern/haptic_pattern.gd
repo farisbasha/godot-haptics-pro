@@ -1,4 +1,5 @@
 @tool
+@icon("res://addons/haptics_pro/icon_editor.svg")
 class_name HapticPattern
 extends Resource
 ## A portable haptic pattern: timed transient / continuous events plus optional parameter curves.
