@@ -20,7 +20,8 @@ func get_name() -> String:
 
 func get_capabilities() -> Dictionary:
 	if _caps.is_empty():
-		var c: Variant = native.call("get_capabilities") if native.has_method("get_capabilities") else {}
+		# Android plugin methods are not visible to has_method() (Godot 4.3-4.7); bridge v1 always has these.
+		var c: Variant = native.call("get_capabilities")
 		var raw: Dictionary = c if c is Dictionary else {}
 		var has_vib := is_supported()
 		_caps = {"has_vibrator": has_vib, "transients": has_vib, "continuous": has_vib, "patterns": has_vib,
@@ -30,8 +31,8 @@ func get_capabilities() -> Dictionary:
 		var ids: Variant = raw.get("primitives", PackedInt32Array())
 		_caps["primitive_ids"] = ids
 		_caps["primitives"] = HapticAndroidConverter.primitive_names(ids)
-		_caps["bridge_version"] = int(native.call("bridge_version")) if native.has_method("bridge_version") else 0
-		_caps["native_info"] = str(native.call("get_info")) if native.has_method("get_info") else ""
+		_caps["bridge_version"] = int(native.call("bridge_version"))
+		_caps["native_info"] = str(native.call("get_info"))
 	return _caps
 
 
