@@ -178,7 +178,7 @@ class HapticsProAndroid(godot: Godot) : GodotPlugin(godot) {
     }
 
     /** Optional extra (not in bridge v1 core): 0 auto, 1 touch, 2 media, 3 notification. Detect with
-     *  has_java_method() (Godot 4.4+) or just call it inside a capabilities check on "api_level". */
+     *  has_java_method() where available (has_method() does not see plugin methods). */
     @UsedByGodot
     fun set_vibration_usage(usage: Int) {
         driver.usageOverride = usage.coerceIn(0, 3)
