@@ -10,7 +10,7 @@
 # Needs macOS with full Xcode (iOS SDK), git and uv (for scons). Environment:
 #   DEVELOPER_DIR    Xcode to use (default: xcode-select's). Never changes the system selection.
 #   HP_WORK          work dir for the godot-cpp clone, objects, scons venv, tmp (default: <repo>/build/native-ios)
-#   HP_HEAVY_LOCK    optional lock DIRECTORY shared with other heavy builds: waits while it exists, removes it after
+#   HAPTICS_BUILD_LOCK    optional lock DIRECTORY shared with other heavy builds: waits while it exists, removes it after
 #   HP_JOBS          scons -j (default 4)
 #   HP_TARGETS       godot-cpp targets (default "template_debug template_release")
 #   GODOT_CPP_REF    godot-cpp tag (default godot-4.3-stable: the oldest supported Godot; the GDExtension API is
@@ -35,14 +35,14 @@ mkdir -p "$WORK" "$TMPDIR" "$BIN"
 GOT_LOCK=""
 release_lock() {
 	if [[ -n "$GOT_LOCK" ]]; then
-		python3 -c 'import os, sys; os.rmdir(sys.argv[1])' "$HP_HEAVY_LOCK" 2>/dev/null || true
+		python3 -c 'import os, sys; os.rmdir(sys.argv[1])' "$HAPTICS_BUILD_LOCK" 2>/dev/null || true
 		GOT_LOCK=""
 	fi
 }
 trap release_lock EXIT INT TERM
-if [[ -n "${HP_HEAVY_LOCK:-}" && "$WHAT" != "test" ]]; then
-	until mkdir "$HP_HEAVY_LOCK" 2>/dev/null; do
-		echo "waiting for heavy-build lock $HP_HEAVY_LOCK ..."
+if [[ -n "${HAPTICS_BUILD_LOCK:-}" && "$WHAT" != "test" ]]; then
+	until mkdir "$HAPTICS_BUILD_LOCK" 2>/dev/null; do
+		echo "waiting for heavy-build lock $HAPTICS_BUILD_LOCK ..."
 		sleep 20
 	done
 	GOT_LOCK=1
