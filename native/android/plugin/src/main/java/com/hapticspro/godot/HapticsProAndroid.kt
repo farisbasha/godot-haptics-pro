@@ -117,7 +117,9 @@ class HapticsProAndroid(godot: Godot) : GodotPlugin(godot) {
         }
     }
 
+    /** sharpness has no Android equivalent and is ignored (kept for the shared v1 signature). */
     @UsedByGodot
+    @Suppress("UNUSED_PARAMETER")
     fun continuous(duration: Float, intensity: Float, sharpness: Float) {
         guard("continuous", Unit) {
             driver.run(HapticsPlanner.continuous(driver.profile(), duration, intensity), Usage.MEDIA)
