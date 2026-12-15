@@ -3,6 +3,12 @@
 # Usage: tools/test.sh [--godot /path/to/Godot]
 set -eu
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+LOCK=/Volumes/Workspace/GameDev/work/tilt-flask/godot.lock
+# Take the shared Godot lock once for the whole run.
+if [ -z "${HP_LOCKED:-}" ] && [ -x /usr/bin/lockf ] && [ -d "$(dirname "$LOCK")" ]; then
+	HP_LOCKED=1 exec /usr/bin/lockf -k -t 3600 "$LOCK" "$0" "$@"
+fi
+export HP_LOCKED=1
 LOG="${TMPDIR:-/tmp}/haptics_pro_test.log"
 "$ROOT/tools/godot.sh" "$@" --import > "$LOG" 2>&1 || true
 "$ROOT/tools/godot.sh" "$@" --script res://tests/compile_check.gd >> "$LOG" 2>&1

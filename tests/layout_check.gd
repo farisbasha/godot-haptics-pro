@@ -14,6 +14,10 @@ func _initialize() -> void:
 		root.size = sz
 		var main: Control = load("res://main.tscn").instantiate()
 		root.add_child(main)
+		if OS.get_environment("HP_SELFTEST") == "1":
+			var wide := Label.new()
+			wide.text = "HP_SELFTEST deliberately wide label ".repeat(20)
+			main.add_child(wide)
 		for i in 4:
 			await process_frame
 		var vp := main.get_viewport_rect().size

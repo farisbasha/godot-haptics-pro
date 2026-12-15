@@ -18,6 +18,8 @@ func _initialize() -> void:
 		if str(m.name).begins_with("test_"):
 			names.append(str(m.name))
 	names.sort()
+	if OS.get_environment("HP_SELFTEST") == "1":
+		eq(1, 2, "HP_SELFTEST deliberate failure (runner must exit 1)")
 	for t in names:
 		_current = t
 		var before := failed

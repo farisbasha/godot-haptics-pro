@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 GODOT="${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}"
 if [ "${1:-}" = "--godot" ]; then GODOT="$2"; shift 2; fi
 LOCK=/Volumes/Workspace/GameDev/work/tilt-flask/godot.lock
-if [ -x /usr/bin/lockf ] && [ -d "$(dirname "$LOCK")" ]; then
+if [ -z "${HP_LOCKED:-}" ] && [ -x /usr/bin/lockf ] && [ -d "$(dirname "$LOCK")" ]; then
 	exec /usr/bin/lockf -k -t 3600 "$LOCK" "$GODOT" --headless --path "$ROOT/demo" "$@"
 fi
 exec "$GODOT" --headless --path "$ROOT/demo" "$@"
