@@ -1,0 +1,20 @@
+; Haptics Pro for Godot: iOS simulator / device smoke test for the HapticsProIOS bridge (native/ios/smoke/run_sim.sh).
+; The addon is linked from ../../../addons.
+config_version=5
+
+[application]
+
+config/name="HapticsPro iOS Smoke"
+run/main_scene="res://smoke.tscn"
+config/features=PackedStringArray("4.3")
+config/icon="res://addons/haptics_pro/icon.png"
+
+[autoload]
+
+HapticsPro="*res://addons/haptics_pro/haptics_pro.gd"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
