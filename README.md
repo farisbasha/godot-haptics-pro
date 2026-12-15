@@ -12,7 +12,16 @@ All-in-one haptics for Godot 4.3+ (developed on 4.7.2): one GDScript API for iOS
 Core Haptics, AHAP), Android (VibrationEffect one-shot, waveform, composition primitives, predefined effects),
 the web (Vibration API) and desktop (optional gamepad rumble).
 
-> Status: pre-release, local development. Native iOS / Android plugins are in progress.
+> **Alpha, work in progress.** The GDScript API, pattern format, presets, converters, web and desktop backends are
+> done and tested on Godot 4.3 and 4.7.2. The Android plugin is built and unit-tested; the iOS native layer is
+> being finished. Not yet on the Asset Library, and not yet tested on real devices. APIs may still change.
+
+| Platform | Backend | Status |
+| --- | --- | --- |
+| Android | `HapticsProAndroid` plugin (VibrationEffect one-shot, waveform, composition primitives, predefined effects, View haptics; fallbacks down to API 21) | Built + 18 JVM tests; device testing next |
+| iOS | `HapticsProIOS` GDExtension (UIKit feedback generators, Core Haptics, AHAP) | In progress |
+| Web | Vibration API (`navigator.vibrate`) | Done (browsers without it are a no-op) |
+| Desktop | Optional gamepad rumble, otherwise no-op | Done |
 
 ```gdscript
 HapticsPro.impact(HapticsPro.ImpactStyle.HEAVY, 0.8)
