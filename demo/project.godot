@@ -1,0 +1,29 @@
+; Haptics Pro for Godot — demo project. The addon is linked from ../addons (see tools/link_addon.sh).
+config_version=5
+
+[application]
+
+config/name="Haptics Pro Demo"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.3")
+
+[autoload]
+
+HapticsPro="*res://addons/haptics_pro/haptics_pro.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=6
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/haptics_pro/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
