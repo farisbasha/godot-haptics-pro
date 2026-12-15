@@ -70,14 +70,15 @@ permissions/vibrate=false
 PRESET
 mkdir -p "$PROJ/build"
 
-LOCK=/Users/basha/Projects/rn-oss/.heavy.lock
+# Optional machine-wide build lock (a directory path); set HAPTICS_BUILD_LOCK to share a lock with other builds.
+LOCK="${HAPTICS_BUILD_LOCK:-}"
 HAVE_LOCK=0
 cleanup() {
 	if [ -d "$PROJ/android/build" ]; then (cd "$PROJ/android/build" && ./gradlew --stop >/dev/null 2>&1) || true; fi
 	if [ "$HAVE_LOCK" = 1 ]; then python3 -c "import os; os.rmdir('$LOCK')" 2>/dev/null || true; fi
 }
 trap cleanup EXIT INT TERM
-if [ -d "$(dirname "$LOCK")" ]; then
+if [ -n "$LOCK" ] && [ -d "$(dirname "$LOCK")" ]; then
 	until mkdir "$LOCK" 2>/dev/null; do echo "waiting for heavy-build lock ..."; sleep 15; done
 	HAVE_LOCK=1
 fi

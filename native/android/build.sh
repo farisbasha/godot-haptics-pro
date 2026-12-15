@@ -33,14 +33,15 @@ fi
 [ -n "${GRADLE_USER_HOME:-}" ] && export GRADLE_USER_HOME
 
 # Machine-wide heavy-build lock (a directory). Wait while another heavy build holds it.
-LOCK=/Users/basha/Projects/rn-oss/.heavy.lock
+# Optional machine-wide build lock (a directory path); set HAPTICS_BUILD_LOCK to share a lock with other builds.
+LOCK="${HAPTICS_BUILD_LOCK:-}"
 HAVE_LOCK=0
 release_lock() {
 	if [ "$HAVE_LOCK" = 1 ]; then python3 -c "import os; os.rmdir('$LOCK')" 2>/dev/null || true; HAVE_LOCK=0; fi
 }
 stop_daemons() { (cd "$HERE" && ./gradlew --stop >/dev/null 2>&1) || true; }
 cleanup() { stop_daemons; release_lock; }
-if [ "$USE_LOCK" = 1 ] && [ -d "$(dirname "$LOCK")" ]; then
+if [ "$USE_LOCK" = 1 ] && [ -n "$LOCK" ] && [ -d "$(dirname "$LOCK")" ]; then
 	n=0
 	until mkdir "$LOCK" 2>/dev/null; do
 		[ $((n % 12)) = 0 ] && echo "waiting for heavy-build lock $LOCK ..."
