@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-tests:
+    name: Headless tests (Godot ${{ matrix.godot }})
+    # macOS: the addon ships a macOS editor stub of the iOS GDExtension, so the editor and headless runs load cleanly.
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - godot: 4.3-stable
+            asset: Godot_v4.3-stable_macos.universal.zip
+          - godot: 4.7.2-stable
+            asset: Godot_v4.7.2-stable_macos.universal.zip
+          - godot: 4.8-stable
+            asset: Godot_v4.8-stable_macos.arm64.zip
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Download Godot ${{ matrix.godot }}
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${{ matrix.godot }}/${{ matrix.asset }}"
+          unzip -q godot.zip -d "$RUNNER_TEMP/godot"
+          echo "GODOT=$(ls -d "$RUNNER_TEMP"/godot/*.app)/Contents/MacOS/Godot" >> "$GITHUB_ENV"
+      - name: Run tools/test.sh
+        run: |
+          tools/link_addon.sh
+          tools/test.sh

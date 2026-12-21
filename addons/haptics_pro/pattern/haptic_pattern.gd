@@ -3,7 +3,7 @@
 class_name HapticPattern
 extends Resource
 ## A portable haptic pattern: timed transient / continuous events plus optional parameter curves.
-## Serializes to the "haptics_pro.pattern" JSON format (see API.md section 2).
+## Serializes to the "haptics_pro.pattern" JSON format (see docs/API.md section 2).
 
 const C := preload("res://addons/haptics_pro/constants.gd")
 

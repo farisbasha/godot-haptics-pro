@@ -1,0 +1,10 @@
+# Keep the GitHub / Asset Library ZIP to the addon only.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.github export-ignore
+/demo export-ignore
+/native export-ignore
+/tests export-ignore
+/tools export-ignore
+/CONTRIBUTING.md export-ignore
+/docs export-ignore

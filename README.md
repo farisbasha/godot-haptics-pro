@@ -8,13 +8,40 @@
 
 # Haptics Pro for Godot
 
-All-in-one haptics for Godot 4.3+ (developed on 4.7.2): one GDScript API for iOS (UIKit feedback generators,
-Core Haptics, AHAP), Android (VibrationEffect one-shot, waveform, composition primitives, predefined effects),
-the web (Vibration API) and desktop (optional gamepad rumble).
+**One GDScript API for haptics and vibration on iOS, Android, the web and gamepads, in Godot 4.3+.**
+Call `HapticsPro.impact()` or play a portable pattern, and each platform gets its best native feel: Core Haptics and
+AHAP on iPhone, `VibrationEffect` waveforms and composition primitives on Android, the Vibration API in browsers, and
+rumble on desktop gamepads.
+
+[![CI](https://github.com/farisbasha/godot-haptics-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/farisbasha/godot-haptics-pro/actions/workflows/ci.yml)
+![Godot 4.3+](https://img.shields.io/badge/Godot-4.3%2B-478cbf?logo=godotengine&logoColor=white)
+![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20Android%20%7C%20Web%20%7C%20Desktop-555)
+![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 > **Alpha, work in progress.** The GDScript API, pattern format, presets, converters, web and desktop backends are
-> done and tested on Godot 4.3 and 4.7.2. The Android plugin is built and unit-tested; the iOS native layer is
-> built and simulator-tested. Not yet on the Asset Library, and not yet tested on real devices. APIs may still change.
+> done and tested headless on Godot 4.3, 4.7.2 and 4.8 (CI). The Android plugin is built and unit-tested; the iOS
+> native layer is built and simulator-tested. Neither has been tested on real devices yet, and APIs may still change.
+> Device reports are very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Install (30 seconds)
+
+1. Download this repository as a ZIP (**Code > Download ZIP**; the ZIP holds just the addon, README and license) and copy
+   `addons/haptics_pro/` into your project's `addons/` folder.
+2. Enable **Haptics Pro** in **Project > Project Settings > Plugins**. This adds the `HapticsPro` autoload.
+3. Call it from any script:
+
+```gdscript
+func _on_hit() -> void:
+	HapticsPro.impact(HapticsPro.ImpactStyle.HEAVY)
+```
+
+Platform setup:
+- **Android:** install the Android build template (**Project > Install Android Build Template**) and turn on
+  **Use Gradle Build** in your Android export preset (needed for any Android plugin). The addon adds the `VIBRATE`
+  permission for you.
+- **iOS:** set the minimum iOS version to 13.0 or higher in the export preset (Godot 4.3 defaults to 12.0).
+- **Web and desktop:** nothing to set up. Desktop rumble is off until you call `HapticsPro.set_gamepad_rumble(true)`.
 
 | Platform | Backend | Status |
 | --- | --- | --- |
@@ -23,8 +50,10 @@ the web (Vibration API) and desktop (optional gamepad rumble).
 | Web | Vibration API (`navigator.vibrate`) | Done (browsers without it are a no-op) |
 | Desktop | Optional gamepad rumble, otherwise no-op | Done |
 
-**iOS notes:** set the iOS minimum deployment target to 13.0 or higher (Godot 4.3 defaults to 12.0). The iOS library is
-static and carries its own godot-cpp, so it can't be exported next to another static haptics GDExtension in the same app.
+**iOS notes:** the iOS library is static and carries its own godot-cpp, so it can't be exported next to another
+static haptics GDExtension in the same app.
+
+## API at a glance
 
 ```gdscript
 HapticsPro.impact(HapticsPro.ImpactStyle.HEAVY, 0.8)
@@ -38,7 +67,9 @@ HapticsPro.play_ahap("res://haptics/rain.ahap")
 HapticsPro.set_intensity_scale(settings.haptics_strength)
 ```
 
-Full contract: `API.md` (kept with the project plan during development).
+Signals: `played`, `dropped`, `pattern_finished`, `backend_changed`, `native_error`. Every play call returns `true`
+when a backend took it and `false` when it was dropped (disabled, rate-limited, unsupported). `HapticsPro.capabilities()`
+says what the current device can do, and `HapticsPro.list_presets()` lists the 21 built-in presets. Full reference: [docs/API.md](docs/API.md).
 
 ## Layout
 
@@ -48,6 +79,7 @@ Full contract: `API.md` (kept with the project plan during development).
 | `addons/haptics_pro/constants.gd` | Every brand-specific name (autoload, native singleton names, format id). |
 | `demo/` | Demo Godot project (uses `../addons` via symlink; `tools/link_addon.sh` recreates it, or copies on systems without symlinks). |
 | `tests/` | Headless tests: `tools/test.sh` (unit tests, compile check, demo layout check). |
+| `native/android/`, `native/ios/` | Sources and build scripts of the native plugins (see [CONTRIBUTING.md](CONTRIBUTING.md)). |
 
 ## Pattern format
 
@@ -60,8 +92,7 @@ Full contract: `API.md` (kept with the project plan during development).
 
 ## Brand assets
 
-Logo "Transient" (one sharp hit that decays). `.github/assets/`: banner light/dark, marks, `social-preview.png`
-(upload it under the repository's Settings > Social preview once the repo exists). Addon icon: `addons/haptics_pro/icon.png`
+Logo "Transient" (one sharp hit that decays). `.github/assets/`: banner light/dark, marks, `social-preview.png`. Addon icon: `addons/haptics_pro/icon.png`
 (128 px, Asset Library); editor icon: `addons/haptics_pro/icon_editor.svg`.
 
 ## Credits
@@ -70,6 +101,11 @@ Prior art studied (MIT): [kyoz/godot-haptics](https://github.com/kyoz/godot-hapt
 [toniqat/godot-haptics](https://github.com/toniqat/godot-haptics) (the fork that extended it to the full
 UIFeedbackGenerator surface). No code was copied; their API shape (light/medium/heavy, generator caching, prepare)
 informed ours.
+
+## Contributing
+
+Bug reports, real-device test reports and pull requests are welcome. Start with
+[CONTRIBUTING.md](CONTRIBUTING.md) and the [good first issues](https://github.com/farisbasha/godot-haptics-pro/labels/good%20first%20issue).
 
 ## License
 

@@ -1,7 +1,7 @@
 @tool
 class_name HapticAhap
 extends RefCounted
-## Pattern <-> AHAP (Apple Haptic and Audio Pattern) conversion in pure GDScript (API.md section 6).
+## Pattern <-> AHAP (Apple Haptic and Audio Pattern) conversion in pure GDScript (docs/API.md section 6).
 
 const C := preload("res://addons/haptics_pro/constants.gd")
 

@@ -1,7 +1,7 @@
 @tool
 class_name HapticAndroidConverter
 extends RefCounted
-## Pure-GDScript conversion of a HapticPattern into Android VibrationEffect inputs (API.md section 5).
+## Pure-GDScript conversion of a HapticPattern into Android VibrationEffect inputs (docs/API.md section 5).
 ## No engine or device calls: unit-testable headless. The same segments also drive the scheduled backends
 ## (Input.vibrate_handheld, gamepad rumble, web navigator.vibrate).
 
@@ -35,7 +35,7 @@ static func primitive_names(ids: Variant) -> PackedStringArray:
 	return out
 
 
-## Primitive for one transient, per API.md table (before support fallbacks).
+## Primitive for one transient, per docs/API.md table (before support fallbacks).
 static func transient_primitive(intensity: float, sharpness: float) -> int:
 	if sharpness < 0.3:
 		return Primitive.THUD if intensity >= 0.6 else Primitive.LOW_TICK

@@ -2,7 +2,7 @@
 class_name HapticSegmentBackend
 extends HapticBackend
 ## Base for backends without native pattern playback: plays the waveform segments of a pattern with
-## SceneTree timers (API.md section 5.2). Subclasses implement _pulse(duration_ms, amplitude_0_1, sharpness).
+## SceneTree timers (docs/API.md section 5.2). Subclasses implement _pulse(duration_ms, amplitude_0_1, sharpness).
 
 var _generation := 0
 

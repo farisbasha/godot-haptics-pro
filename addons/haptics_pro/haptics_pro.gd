@@ -1,7 +1,7 @@
 extends Node
 ## Haptics Pro for Godot: the `HapticsPro` autoload. One semantic API over iOS (Core Haptics / UIKit),
 ## Android (VibrationEffect), web (Vibration API), mobile fallback (Input.vibrate_handheld) and gamepad rumble.
-## Contract: API.md. Every play call returns true when handed to a backend, false when dropped.
+## Contract: docs/API.md. Every play call returns true when handed to a backend, false when dropped.
 
 signal played(kind: String, detail: String)
 signal dropped(kind: String, reason: String)
@@ -38,7 +38,7 @@ func _ready() -> void:
 
 # ---------------------------------------------------------------- backend selection
 
-## Picks the best backend for this platform (API.md section 4 detection order).
+## Picks the best backend for this platform (docs/API.md section 4 detection order).
 func detect_backend() -> void:
 	var b: HapticBackend
 	if Engine.has_singleton(C.IOS_SINGLETON):
