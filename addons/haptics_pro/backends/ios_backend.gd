@@ -1,7 +1,7 @@
 @tool
 class_name HapticIOSBackend
 extends HapticBackend
-## Wraps the HapticsProIOS GDExtension singleton (API.md 4.1 + 4.2). Simple patterns go through
+## Wraps the HapticsProIOS GDExtension singleton (docs/API.md 4.1 + 4.2). Simple patterns go through
 ## play_pattern(quadruples); patterns with curves / attack / release go through play_ahap(json).
 
 var native: Object

@@ -1,7 +1,7 @@
 @tool
 class_name HapticAndroidBackend
 extends HapticBackend
-## Wraps the HapticsProAndroid plugin v2 singleton (API.md 4.1 + 4.3). Patterns: composition when every
+## Wraps the HapticsProAndroid plugin v2 singleton (docs/API.md 4.1 + 4.3). Patterns: composition when every
 ## primitive is supported, else waveform, else one-shot. Conversion happens in GDScript.
 
 var native: Object

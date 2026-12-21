@@ -2,7 +2,7 @@
 class_name HapticsProConstants
 extends RefCounted
 ## Every brand-specific name lives here. Renaming the package = edit this file, rename the addon folder,
-## plugin.cfg and the native class names (see API.md).
+## plugin.cfg and the native class names (see docs/API.md).
 
 const DISPLAY_NAME := "Haptics Pro for Godot"
 const PLUGIN_NAME := "Haptics Pro"

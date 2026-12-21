@@ -69,7 +69,7 @@ HapticsPro.set_intensity_scale(settings.haptics_strength)
 
 Signals: `played`, `dropped`, `pattern_finished`, `backend_changed`, `native_error`. Every play call returns `true`
 when a backend took it and `false` when it was dropped (disabled, rate-limited, unsupported). `HapticsPro.capabilities()`
-says what the current device can do, and `HapticsPro.list_presets()` lists the 21 built-in presets.
+says what the current device can do, and `HapticsPro.list_presets()` lists the 21 built-in presets. Full reference: [docs/API.md](docs/API.md).
 
 ## Layout
 

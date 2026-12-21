@@ -1,7 +1,7 @@
 @tool
 class_name HapticPresets
 extends RefCounted
-## Built-in presets (API.md section 3). Each is a HapticPattern; some carry a semantic hint used instead when the
+## Built-in presets (docs/API.md section 3). Each is a HapticPattern; some carry a semantic hint used instead when the
 ## backend has a native call for it (e.g. "notify:0" -> UINotificationFeedbackGenerator success).
 
 const NAMES := ["tick", "tap", "pop", "click", "thud", "soft", "double", "triple", "purr", "rumble", "buzz",

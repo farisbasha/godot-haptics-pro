@@ -17,7 +17,7 @@ func get_name() -> String:
 	return "none"
 
 
-## Partial capabilities; HapticsPro merges them over defaults (API.md section 1).
+## Partial capabilities; HapticsPro merges them over defaults (docs/API.md section 1).
 func get_capabilities() -> Dictionary:
 	return {}
 
