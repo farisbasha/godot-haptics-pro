@@ -22,7 +22,8 @@ rumble on desktop gamepads.
 > **Alpha, work in progress.** The GDScript API, pattern format, presets, converters, web and desktop backends are
 > done and tested headless on Godot 4.3, 4.7.2 and 4.8 (CI). The Android plugin is built and unit-tested; the iOS
 > native layer is built and simulator-tested. Neither has been tested on real devices yet, and APIs may still change.
-> Device reports are very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+> Device reports are very welcome: see [Testing on a real phone](docs/TESTING_ON_DEVICE.md) (iPhone and Android,
+> about 20 minutes) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Install (30 seconds)
 
@@ -69,7 +70,10 @@ HapticsPro.set_intensity_scale(settings.haptics_strength)
 
 Signals: `played`, `dropped`, `pattern_finished`, `backend_changed`, `native_error`. Every play call returns `true`
 when a backend took it and `false` when it was dropped (disabled, rate-limited, unsupported). `HapticsPro.capabilities()`
-says what the current device can do, and `HapticsPro.list_presets()` lists the 21 built-in presets. Full reference: [docs/API.md](docs/API.md). The [preset gallery](docs/PRESETS.md) describes what each of the 21 presets feels like.
+says what the current device can do, and `HapticsPro.list_presets()` lists the 21 built-in presets. Full reference: [docs/API.md](docs/API.md). The [preset gallery](docs/PRESETS.md) (contributed by @sapeyasapeya-create) describes what each of the 21 presets feels like.
+
+**Using C#?** The autoload works from a Godot .NET project too: see [docs/csharp.md](docs/csharp.md) and the copy-paste
+wrapper and example in [`examples/csharp/`](examples/csharp/).
 
 ## Layout
 
