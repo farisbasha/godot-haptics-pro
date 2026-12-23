@@ -59,7 +59,7 @@ Keep the phone in your hand; haptics are hard to judge on a table. Go through th
 5. **Presets**: tap all 21 once. Name the ones that felt weak, wrong, too long or did nothing (see
    [PRESETS.md](PRESETS.md) for what each one should feel like). `heartbeat`, `explosion`, `rumble` and `charge` are
    the most telling.
-6. **Pattern editor**: load a preset into the editor if the timeline is empty, tap **Play**, then add a transient and a continuous event and play again.
+6. **Pattern editor**: tap **Play** on the pre-loaded heartbeat pattern, then add a transient and a continuous event and play again.
 7. **Global**: turn **Haptics enabled** off (everything should stop), on again; set strength to about half and tap
    Heavy (should feel clearly weaker).
 
