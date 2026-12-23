@@ -26,4 +26,4 @@ Intensity and sharpness run from 0 to 1. A transient is a short tap at one momen
 | `explosion` | A blast followed by a long decaying rumble | 1 transient + 0.7 s continuous with a decaying intensity curve | 1.0 | 0.4, then 0.1 | — |
 | `coin` | A bright two-note coin pickup | 2 transients, 0.06 s apart | 0.6 → 1.0 | 1.0 | — |
 | `land` | A landing thump with a short settle | 1 transient + 0.05 s continuous | 0.9, then 0.5 | 0.2, then 0.1 | — |
-| `charge` | A charge-up that grows stronger and sharper, ending in a snap | 0.8 s continuous with rising intensity and sharpness curves + 1 transient at 0.8 s | 0.1 → 1.0 | 0.0 → 0.6, then 1.0 | — |
+| `charge` | A charge-up that grows stronger and sharper, ending in a snap | 0.8 s continuous with rising intensity and sharpness curves + 1 transient at 0.8 s | 0.1 → 1.0 | 0.2 → 0.8, then 1.0 | — |
